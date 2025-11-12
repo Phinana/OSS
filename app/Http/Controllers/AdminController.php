@@ -21,7 +21,7 @@ class AdminController extends Controller
         return view('admin.dashboard', compact('totalOrders', 'pendingStores', 'totalProducts', 'totalUsers'));
     }
 
-//    ✅ Daftar Pesanan
+    //    ✅ Daftar Pesanan
     public function orders()
     {
         $orders = Order::with('user')->latest()->paginate(10);
@@ -77,7 +77,7 @@ class AdminController extends Controller
 
     public function createProduct()
     {
-        return view('admin.products.create');
+        return view('admin.products-create');
     }
 
     public function storeProduct(Request $request)
@@ -103,7 +103,7 @@ class AdminController extends Controller
 
     public function editProduct(Product $product)
     {
-        return view('admin.products.edit', compact('product'));
+        return view('admin.products-edit', compact('product'));
     }
 
     public function updateProduct(Request $request, Product $product)
