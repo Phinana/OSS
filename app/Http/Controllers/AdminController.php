@@ -23,7 +23,7 @@ class AdminController extends Controller
         return view('admin.dashboard', compact('totalOrders', 'pendingStores', 'totalProducts', 'totalUsers'));
     }
 
-    //    ✅ Daftar Pesanan
+//    ✅ Daftar Pesanan
     public function orders()
     {
         $orders = Order::with('user')->latest()->paginate(10);

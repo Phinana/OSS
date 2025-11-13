@@ -32,7 +32,7 @@ class ProductController extends Controller
             $q->where('location', $request->location);
         }
 
-        return response()->json($q->orderBy('id', 'desc')->paginate(12));
+        return response()->json($q->orderBy('id', 'desc')->paginate(12)); 
     }
 
 // detail produk
