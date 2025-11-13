@@ -12,13 +12,13 @@
     </div>
     @endif
 
-    {{-- Tombol tambah produk --}}
+    <!-- {{-- Tombol tambah produk --}}
     <div class="mb-4">
         <a href="{{ route('admin.products.create') }}"
             class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded text-sm">
             ➕ Tambah Produk
         </a>
-    </div>
+    </div> -->
 
     {{-- Tabel produk --}}
     <div class="overflow-x-auto bg-white shadow rounded">

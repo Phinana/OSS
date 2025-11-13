@@ -1,32 +1,67 @@
-@extends('layouts.app', ['title' => 'Tambah Produk'])
+@extends('layouts.app')
 
 @section('content')
-<div class="max-w-lg mx-auto bg-white shadow p-6 rounded">
+<div class="max-w-3xl mx-auto bg-white p-6 rounded shadow">
+    <h1 class="text-2xl font-bold mb-4">Tambah Produk Baru</h1>
 
-    <h1 class="text-xl font-semibold mb-4">Tambah Produk Baru</h1>
-
-    <form method="POST" action="{{ route('admin.products.store') }}" enctype="multipart/form-data">
+    <form action="{{ route('vendor.products.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
 
-        <label class="block mb-2">Nama Produk</label>
-        <input type="text" name="name" class="w-full border rounded p-2 mb-3" required>
+        {{-- NAMA PRODUK --}}
+        <div class="mb-4">
+            <label class="font-medium">Nama Produk</label>
+            <input type="text" name="name" class="w-full border rounded p-2"
+                value="{{ old('name') }}" required>
+        </div>
 
-        <label class="block mb-2">Harga</label>
-        <input type="number" name="price" class="w-full border rounded p-2 mb-3" required>
+        {{-- HARGA --}}
+        <div class="mb-4">
+            <label class="font-medium">Harga (Rp)</label>
+            <input type="number" name="price" class="w-full border rounded p-2"
+                value="{{ old('price') }}" required>
+        </div>
 
-        <label class="block mb-2">Stok</label>
-        <input type="number" name="stock" class="w-full border rounded p-2 mb-3" required>
+        {{-- STOK --}}
+        <div class="mb-4">
+            <label class="font-medium">Stok</label>
+            <input type="number" name="stock" class="w-full border rounded p-2"
+                value="{{ old('stock') }}" required>
+        </div>
 
-        <label class="block mb-2">Lokasi</label>
-        <input type="text" name="location" class="w-full border rounded p-2 mb-3">
+        {{-- KATEGORI --}}
+        <div class="mb-4">
+            <label class="font-medium">Kategori</label>
+            <select name="category_id" class="w-full border rounded p-2" required>
+                <option value="">-- Pilih Kategori --</option>
+                @foreach(\App\Models\Category::all() as $c)
+                <option value="{{ $c->id }}">{{ $c->name }}</option>
+                @endforeach
+            </select>
+        </div>
 
-        <label class="block mb-2">Deskripsi</label>
-        <textarea name="description" class="w-full border rounded p-2 mb-3"></textarea>
+        {{-- DESKRIPSI --}}
+        <div class="mb-4">
+            <label class="font-medium">Deskripsi Produk</label>
+            <textarea name="description" class="w-full border rounded p-2"
+                rows="4">{{ old('description') }}</textarea>
+        </div>
 
-        <label class="block mb-2">Gambar Produk</label>
-        <input type="file" name="image" class="mb-3">
+        {{-- GAMBAR PRODUK --}}
+        <div class="mb-4">
+            <label class="font-medium block">Gambar Produk</label>
+            <input type="file" name="image" accept="image/*" class="border p-2">
+        </div>
 
-        <button class="bg-emerald-600 text-white px-4 py-2 rounded hover:bg-emerald-700">Simpan</button>
+        {{-- BUTTON --}}
+        <div class="flex gap-3">
+            <button class="bg-blue-600 text-white px-4 py-2 rounded">
+                Simpan Produk
+            </button>
+
+            <a href="{{ route('vendor.products') }}" class="px-4 py-2 bg-gray-400 text-white rounded">
+                Batal
+            </a>
+        </div>
     </form>
 </div>
 @endsection

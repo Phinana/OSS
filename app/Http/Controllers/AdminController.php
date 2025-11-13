@@ -7,6 +7,8 @@ use App\Models\Store;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Http\Request;
+use App\Models\City;
+
 
 class AdminController extends Controller
 {
@@ -75,23 +77,26 @@ class AdminController extends Controller
         return view('admin.products', compact('products'));
     }
 
-    public function createProduct()
-    {
-        return view('admin.products-create');
-    }
+    // public function createProduct()
+    // {
+    //     $cities = City::orderBy('name')->get();
+    //     $stores = Store::orderBy('name')->get();
+    //     return view('admin.products-create', compact('cities'));
+    // }
+
 
     public function storeProduct(Request $request)
     {
         $data = $request->validate([
+            'store_id'    => ['required', 'exists:stores,id'],
             'name'        => ['required', 'string', 'max:150'],
             'price'       => ['required', 'numeric', 'min:0'],
             'stock'       => ['required', 'integer', 'min:0'],
-            'category_id' => ['nullable', 'exists:categories,id'],
-            'store_id'    => ['nullable', 'exists:stores,id'],
+            'location'    => ['required', 'string', 'max:150'],
             'description' => ['nullable', 'string'],
-            'location'    => ['nullable', 'string', 'max:150'],
             'image'       => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:2048'],
         ]);
+
 
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('products', 'public');
